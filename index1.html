@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="el">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#243f3b"><title>Η γέννηση της πόλης-κράτους</title>
+<style>
+:root{--ink:#263b34;--muted:#53665b;--paper:#faf7ed;--accent:#b43d26;--green:#254b43;--line:#d8d7c7}*{box-sizing:border-box}body{margin:0;background:#eaece2;color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.45}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #d58943;outline-offset:3px}header{background:var(--green);color:#fff9e8;padding:12px clamp(14px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px}header h1{font-size:clamp(23px,3vw,34px);line-height:1.15;margin:3px 0 0}header small{font:600 12px system-ui;letter-spacing:.1em;color:#e0d8b4}header button{border:1px solid #b8c9bd;border-radius:7px;background:transparent;color:white;padding:8px 13px;font:600 14px system-ui;white-space:nowrap}.wrap{max-width:1600px;margin:auto;padding:14px clamp(10px,2vw,26px) 8px}.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:12px}.step{background:#f9f7ef;border:1px solid #d5d9cc;border-radius:7px;color:#41584b;padding:8px 4px;min-height:40px;display:flex;gap:6px;align-items:center;justify-content:center;font:600 14px system-ui;line-height:1.15;text-align:left}.step span{flex:none;display:grid;place-items:center;border-radius:50%;width:25px;height:25px;background:#e3e8db;font-size:13px}.step[aria-current=step]{background:var(--green);color:white;border-color:var(--green)}.step[aria-current=step] span{background:#e8c48b;color:#243f3b}.step.done{border-color:#a4b7a4;background:#e0e8db}.content{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(255px,1fr);gap:14px;align-items:start}.scene{position:relative;background:#c8ddce;border:1px solid #9eafa0;border-radius:12px;overflow:hidden;isolation:isolate;box-shadow:0 5px 15px #233d3420;align-self:start}.scene svg{width:100%;height:auto;display:block;aspect-ratio:1100/650;min-height:330px}.scene-top{position:absolute;left:12px;top:12px;background:#f9f5e8ed;color:#355446;border:1px solid #c3c4ad;border-radius:5px;padding:6px 10px;font:600 12px system-ui;pointer-events:none}.scene-bottom{position:absolute;right:10px;bottom:8px;color:#354c3a;background:#fbf7e3e8;padding:3px 7px;border-radius:4px;font:12px system-ui;pointer-events:none}.panel{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:clamp(14px,2vw,24px);display:flex;flex-direction:column;justify-content:center;gap:10px}.eyebrow{font:700 12px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}h2{font-size:clamp(23px,2.5vw,33px);line-height:1.13;margin:0}.panel p{margin:0;font-size:clamp(16px,1.25vw,19px)}.note{border-top:1px solid #dedbca;padding-top:12px;margin-top:6px}.note strong{font:700 12px system-ui;letter-spacing:.06em;color:var(--accent);display:block;margin-bottom:6px}.note p{font-size:16px}.answer{margin-top:7px!important;color:#365a49}.reveal{border:0;background:none;color:var(--green);text-decoration:underline;padding:7px 0;text-align:left;font-size:15px;font-weight:bold}.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px}.controls button{border-radius:7px;border:1px solid #a8b5a7;padding:10px 15px;background:#f9f7ef;color:var(--green);font:600 15px system-ui;min-height:42px}.controls .primary{background:var(--green);color:white;border-color:var(--green)}.controls button:disabled{opacity:.42;cursor:default}.controlgroup{display:flex;gap:7px;align-items:center}.progress{flex:1;max-width:340px;min-width:50px;display:flex;gap:9px;align-items:center;font:600 13px system-ui;color:var(--muted)}.track{height:6px;border-radius:9px;background:#cfd8ca;flex:1;overflow:hidden}.track i{display:block;height:100%;background:#b43d26;width:14.28%;transition:width .4s}.caption{font:12px system-ui;color:var(--muted);margin:7px 0 0}footer{font:11px system-ui;text-align:center;color:#53665b;white-space:nowrap;overflow-x:auto;padding:10px 8px 14px}.layer{opacity:0;visibility:hidden;transition:opacity .65s,visibility .65s}.layer.visible{opacity:1;visibility:visible}.layer .rise{transform-box:fill-box;transform-origin:center bottom;transform:translateY(9px) scale(.94);transition:transform .65s}.layer.visible .rise{transform:translateY(0) scale(1)}.layer.visible .rise:nth-child(3n){transition-delay:.1s}.layer.visible .rise:nth-child(4n){transition-delay:.22s}.layer.visible .rise:nth-child(5n){transition-delay:.34s}.label{font:800 19px system-ui;fill:#16372b;paint-order:stroke;stroke:#fff8dd;stroke-width:5px;stroke-linejoin:round;letter-spacing:.025em}.leader{stroke:#405c4c;stroke-width:1.6;fill:none;stroke-dasharray:4 3}.move-arrow{stroke-dasharray:9 8;animation:dash 1.3s linear infinite}@keyframes dash{to{stroke-dashoffset:-34}}.wall-anim{stroke-dasharray:1800;stroke-dashoffset:1800;transition:stroke-dashoffset 2.1s ease}.visible .wall-anim{stroke-dashoffset:0}.hidden{display:none!important}@media(max-width:940px){.content{grid-template-columns:1fr}.scene svg{min-height:0;max-height:none}.panel{gap:8px;min-height:0}.timeline{grid-template-columns:repeat(10,minmax(110px,1fr));overflow-x:auto;padding-bottom:3px}.step{font-size:12px;min-height:48px}.panel h2{font-size:26px}.note{padding-top:7px}.wrap{padding-top:9px}}@media(max-width:520px){header{padding:10px 12px}header small{font-size:10px}header button{padding:7px;font-size:12px}.scene-top,.scene-bottom{font-size:10px;padding:4px 6px}.controls{flex-wrap:wrap;justify-content:space-between}.controls button{font-size:13px;padding:9px 10px}.progress{order:3;max-width:none;flex-basis:100%}.panel{padding:14px}.label{font-size:20px;stroke-width:6px}.timeline{margin-bottom:7px}.content{gap:9px}.caption{font-size:11px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}:fullscreen{background:#eaece2;overflow:auto}
+
+/* Viewport-aware presentation: no page scrolling. */
+html,body{height:100%;margin:0;overflow:hidden}
+body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{padding:clamp(6px,1.15vh,14px) clamp(10px,2vw,34px)}
+header h1{font-size:clamp(20px,2.15vw,42px)}
+header small{font-size:clamp(10px,.75vw,15px)}
+header button{font-size:clamp(12px,1vw,18px)}
+.wrap{width:100%;height:100%;margin:0;max-width:none;min-height:0;padding:clamp(5px,1vh,12px) clamp(8px,1.4vw,25px) 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(5px,1vh,12px)}
+.timeline{margin:0;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;overflow:visible;padding:0}
+.step{font-size:clamp(12px,1vw,19px);min-height:0;padding:clamp(4px,.65vh,9px) 3px;text-align:center}
+.step span{width:clamp(20px,1.65vw,30px);height:clamp(20px,1.65vw,30px);font-size:clamp(11px,.9vw,16px)}
+.stage-select{display:none;width:100%;border:1px solid #a8b5a7;border-radius:6px;background:#faf7ed;color:#254b43;font:600 15px system-ui;padding:7px 9px;min-width:0}
+.content{min-height:0;min-width:0;gap:clamp(6px,1vw,16px);display:grid;grid-template-columns:minmax(0,3.2fr) minmax(255px,1fr);align-items:stretch}
+.scene{width:100%;min-width:0;min-height:0;height:100%;align-self:stretch;background:transparent;border:0;box-shadow:none;border-radius:0;display:flex;justify-content:center;align-items:center}
+.scene svg{width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;display:block}
+.scene-top,.scene-bottom{font-size:clamp(10px,.85vw,17px)}
+.panel{min-height:0;min-width:0;overflow:hidden;gap:clamp(5px,.9vh,12px);padding:clamp(10px,1.45vw,28px);justify-content:center}
+.panel h2{font-size:clamp(23px,2.1vw,41px)}
+.panel p{font-size:clamp(16px,1.15vw,25px);line-height:1.37}
+.note{padding-top:clamp(5px,1vh,12px);margin-top:0}
+.note strong,.eyebrow{font-size:clamp(11px,.8vw,16px)}
+.reveal{font-size:clamp(14px,1vw,20px);padding:4px 0}
+.panel-tabs{display:none;gap:5px}
+.panel-tabs button{flex:1;background:#fffdf5;border:1px solid #c2c7b6;border-radius:5px;padding:6px 4px;font:600 13px system-ui;color:#254b43}
+.panel-tabs button[aria-pressed=true]{background:#254b43;color:white;border-color:#254b43}
+.panel.compact .panel-tabs{display:flex}.panel.compact[data-view=story] .note{display:none}.panel.compact[data-view=question] #desc{display:none}
+.panel.compact .note{border:0;padding:0}.panel.compact .note strong{display:none}
+.controls{margin:0;min-width:0;gap:6px;flex-wrap:nowrap;justify-content:space-between}
+.controls button{font-size:clamp(13px,1vw,19px);padding:clamp(6px,1vh,13px) clamp(8px,1vw,17px);min-height:0;white-space:nowrap}
+.controlgroup{gap:5px}.progress{order:0;flex:1;max-width:340px;min-width:0;font-size:clamp(11px,.85vw,16px)}
+footer{padding:4px 4px 6px;overflow:hidden;font-size:clamp(6px,1.16vw,12px);line-height:1.2}
+@media(min-width:1500px){.timeline{grid-template-columns:repeat(11,minmax(0,1fr))}.step{flex-direction:column;gap:3px;font-size:clamp(12px,.93vw,19px)}}
+@media(max-width:1000px){.timeline{display:none}.stage-select{display:block}.content{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.panel h2{font-size:clamp(19px,2.5vw,26px)}.panel p{font-size:16px}.scene-top,.scene-bottom{font-size:10px}.progress .track{display:none}.progress{flex:0 0 auto}.controls button{font-size:13px}}
+@media(max-width:700px) and (orientation:portrait){header h1{font-size:clamp(19px,5.2vw,28px)}header small{font-size:9px;letter-spacing:0}.wrap{padding:5px 6px 0;gap:5px}.content{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,auto) minmax(0,1fr);gap:5px}.scene{height:auto;max-height:100%;aspect-ratio:1100/650;align-self:center}.scene svg{aspect-ratio:1100/650}.scene-top{top:4px;left:4px}.scene-bottom{bottom:3px;right:3px;font-size:8px}.panel{padding:9px;gap:5px;justify-content:start}.panel h2{font-size:clamp(19px,5vw,25px)}.panel p{font-size:16px;line-height:1.27}.note strong{font-size:11px}.controls{gap:3px}.controlgroup{gap:3px}.controls button{font-size:12px;padding:8px 5px}.progress{font-size:11px}.panel-tabs button{font-size:12px;padding:4px}.stage-select{font-size:13px;padding:6px}.eyebrow{font-size:10px}header button{font-size:11px;padding:5px}.reveal{font-size:13px}footer{font-size:clamp(5px,1.4vw,10px)}}
+@media(max-height:500px) and (orientation:landscape){header h1{font-size:19px}header small{display:none}header{padding:4px 8px}header button{padding:3px 6px}.wrap{gap:4px;padding:3px 7px 0}.timeline{display:none}.stage-select{display:block;padding:3px 6px;font-size:12px}.panel{padding:6px;gap:3px}.panel h2{font-size:18px}.panel p{font-size:14px;line-height:1.22}.panel-tabs button{padding:3px}.controls button{padding:4px 7px;font-size:12px}.eyebrow{font-size:10px}.scene-bottom{display:none}footer{padding:2px;font-size:8px}}
+@media(max-width:700px) and (orientation:portrait) and (max-height:650px){.scene{max-height:31dvh}.panel p{font-size:14px;line-height:1.23}.panel h2{font-size:18px}.panel-tabs button{padding:3px}.panel{padding:6px;gap:3px}.controls button{padding:6px 4px;font-size:11px}.scene-bottom{display:none}}
+@media(max-width:350px){.controls #reset,.controls #play{font-size:0;padding:6px 5px;min-width:26px}.controls #reset::before{content:"↺";font-size:15px}.controls #play::before{content:"▶";font-size:13px}.controls #play[aria-pressed=true]::before{content:"Ⅱ"}.controls button{font-size:11px}.controls .progress{display:none}}
+
+/* A single question leads to its full historical explanation. */
+.panel{justify-content:center;gap:clamp(7px,1.4vh,18px)}
+.question-card{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;width:100%;padding:clamp(8px,1.1vw,18px);background:#f2e7d1;border:1px solid #d8bc88;border-radius:7px;color:#263b34;font:600 clamp(16px,1.25vw,26px)/1.3 Georgia,'Times New Roman',serif;flex:none}
+.question-card:hover{background:#ebddbd}.question-card[aria-expanded=true]{background:#efe8d8}
+#revealHint{font:600 clamp(12px,.85vw,16px)/1.15 system-ui;color:#254b43;text-decoration:underline}
+.history-answer{border-top:1px solid #d8d7c7;padding-top:clamp(6px,1.1vh,14px)}.history-answer p{margin:0;color:var(--ink)}.history-answer strong{font-weight:700}
+@media(max-width:700px) and (orientation:portrait){.panel{justify-content:start;gap:5px}.question-card{font-size:16px;padding:7px;gap:4px}.history-answer{padding-top:5px}.panel h2{line-height:1.08}}
+@media(max-height:500px) and (orientation:landscape){.panel{gap:4px}.question-card{font-size:14px;padding:5px;gap:3px}.history-answer{padding-top:4px}#revealHint{font-size:11px}}
+
+.job-hint{font:600 12px/1.25 system-ui;color:#53665b}.job-card{cursor:zoom-in;outline:none}.job-card:focus .job-frame,.job-card:hover .job-frame{stroke:#f9c54b;stroke-width:4}.job-title{font:800 21px system-ui;fill:#fff9e9;text-anchor:middle}.job-sub{font:700 15px system-ui;fill:#24473d;text-anchor:middle}.job-back{position:absolute;bottom:8px;left:8px;z-index:5;border:1px solid #fff4dc;border-radius:6px;background:#254b43;color:white;padding:8px 12px;font:700 14px system-ui}.scene.job-zoom .scene-top,.scene.job-zoom .scene-bottom{display:none}.scene.job-zoom .job-card{cursor:default}.job-link{fill:none;stroke:#fff5d4;stroke-width:3;stroke-dasharray:5 4;paint-order:stroke;filter:drop-shadow(0 1px 1px #30402a)}
+@media(max-width:700px){.job-back{font-size:12px;padding:5px 8px;bottom:4px;left:4px}}
+</style></head><body>
+<header><div><small>ΙΣΤΟΡΙΑ Α΄ ΓΥΜΝΑΣΙΟΥ · ΑΠΟ ΤΗΝ ΠΡΟΪΣΤΟΡΙΑ ΣΤΗΝ ΑΡΧΑΪΚΗ ΕΠΟΧΗ</small><h1>Η γέννηση της πόλης-κράτους</h1></div><button id="full" aria-label="Πλήρης οθόνη">⛶ Πλήρης οθόνη</button></header>
+<main class="wrap"><nav class="timeline" id="timeline" aria-label="Στάδια δημιουργίας"></nav><select id="stageSelect" class="stage-select" aria-label="Επιλογή σταδίου"></select><div class="content"><section class="scene" aria-label="Εξελισσόμενη αναπαράσταση αρχαίας πόλης"><svg id="world" viewBox="0 0 1100 650" role="img" aria-labelledby="svgtitle" preserveAspectRatio="xMidYMid meet"><title id="svgtitle">Διάσπαρτοι οικισμοί</title><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#65b9e5"/><stop offset="1" stop-color="#e7f2bf"/></linearGradient><linearGradient id="ground" x2="0" y2="1"><stop stop-color="#a2cf65"/><stop offset="1" stop-color="#72ab44"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#e6c27b"/><stop offset=".5" stop-color="#bc9959"/><stop offset="1" stop-color="#718a43"/></linearGradient><linearGradient id="rock" x2="0.8" y2="1"><stop stop-color="#d5b16f"/><stop offset="1" stop-color="#947c50"/></linearGradient><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter><pattern id="grain" width="65" height="55" patternUnits="userSpaceOnUse"><path d="M5 12l4-1m21 17 3 1m21-18 4 2M10 47l3-1m30 1 5-2" stroke="#62764e" stroke-opacity=".19" stroke-width="1.4" stroke-linecap="round"/></pattern><pattern id="brick" width="28" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H28M0 6H28M7 0V6M21 6V12" stroke="#8c8063" stroke-width=".8" opacity=".7"/></pattern><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L9 5 0 10 2 5Z" fill="#b43d26"/></marker>
+</defs><g id="terrain"><path fill="url(#sky)" d="M0 0H1100V650H0Z"/><circle cx="910" cy="82" r="32" fill="#fff1c8" opacity=".75"/><path fill="#83a9bb" d="M0 194L92 115 144 145 234 70 311 143 386 113 455 180 530 116 623 174 708 103 783 162 880 89 988 157 1100 114V300H0Z"/><path fill="#659a90" d="M0 217L103 173 178 207 275 129 364 204 440 165 528 216 620 163 710 221 826 142 931 204 1017 167 1100 210V320H0Z"/><path fill="#afca68" d="M0 230Q132 170 267 240T540 222T809 219T1100 237V650H0Z"/><path fill="url(#ground)" d="M0 287Q128 248 229 285T475 287Q699 226 895 262T1100 275V650H0Z"/><path fill="url(#grain)" d="M0 270H1100V650H0Z"/><g id="roads" opacity=".52" fill="none" stroke="#e5d5ac" stroke-linecap="round"><path d="M-30 570Q150 516 250 467T510 402Q718 376 1135 465" stroke-width="21"/><path d="M174 271Q205 329 331 367T550 447Q735 500 760 650" stroke-width="12"/><path d="M1092 334Q895 314 748 365" stroke-width="12"/></g><ellipse cx="545" cy="365" rx="220" ry="75" fill="#73855c" opacity=".35" filter="url(#soft)"/><path d="M318 369Q351 323 380 307L414 236 454 207 536 193 631 208 665 241 697 307 749 363 713 394 596 420 446 409Z" fill="url(#hill)" stroke="#9b9c73" stroke-width="2"/><path d="M414 236L454 207 536 193 631 208 665 241 633 268 562 285 468 266Z" fill="#f2d896"/><path d="M414 236L468 266 462 313 407 339 380 307Z M562 285L633 268 665 241 697 307 654 331 618 344Z M468 266L501 282 481 332 462 313Z" fill="url(#rock)" opacity=".9"/><path d="M354 354l78-26 53 9 33-16 65 11 41-13 69 20M399 376l95 18 71-13 60 8 79-25" fill="none" stroke="#89966b" stroke-width="3" opacity=".6"/><path d="M701 390Q641 373 604 339T574 279" fill="none" stroke="#e4d2a6" stroke-width="8" opacity=".7"/></g>
+<g id="natural"></g><g id="paleo" class="layer"></g><g id="neo" class="layer"></g><g id="bronze" class="layer"></g><g id="tribe" class="layer"></g><g id="farms" class="layer"></g><g id="villages" class="layer"></g><g id="union" class="layer"></g><g id="rearwall" class="layer"></g><g id="acropolis" class="layer"></g><g id="nucleus" class="layer"></g><g id="town" class="layer"></g><g id="frontwall" class="layer"></g><g id="citizens" class="layer"></g><g id="phalanx" class="layer"></g><g id="annotations" class="layer visible"></g><g id="professions" class="layer"></g></svg><button id="jobBack" class="job-back hidden" type="button">← Επιστροφή στο άστυ</button><div class="scene-top" id="era">8ος αιώνας π.Χ. · Ελληνικός κόσμος</div><div class="scene-bottom">Σχηματική ιστορική αναπαράσταση</div></section>
+<aside class="panel" aria-live="polite"><div class="eyebrow" id="stageNo"></div><h2 id="stageTitle"></h2><button id="reveal" class="question-card" aria-expanded="false" aria-controls="answer"><span id="question"></span><span id="revealHint">Εμφάνιση απάντησης ▾</span></button><div id="jobHint" class="job-hint hidden">Πάτησε σε ένα επάγγελμα για μεγέθυνση.</div><div id="answer" class="history-answer hidden"><p id="desc"></p></div></aside></div>
+<div class="controls"><div class="controlgroup"><button id="reset" title="Επιστροφή στην αρχή">↺ Αρχή</button><button id="prev">← Προηγούμενο</button></div><div class="progress"><span id="counter">1 / 11</span><div class="track"><i id="bar"></i></div></div><div class="controlgroup"><button id="play">▶ Αυτόματα</button><button id="next" class="primary">Επόμενο →</button></div></div></main><footer>Παναγιώτης Δόμβρος, Εκπαιδευτικός-Θεατρολόγος, Επιμορφωτής Τ.Π.Ε, Διευθυντής 1ου Γυμνασίου Πυλαίας</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
+const el=(tag,attrs={},parent)=>{let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.append(e);return e};
+const p=(g,d,fill,stroke='none',sw=1)=>el('path',{d,fill,stroke,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+const ellipse=(g,cx,cy,rx,ry,fill,opacity=1)=>el('ellipse',{cx,cy,rx,ry,fill,opacity},g);
+const rect=(g,x,y,w,h,fill,stroke='none',sw=1)=>el('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':sw},g);
+const grp=(g,x,y,s=1,rise=true)=>{let outer=el('g',{transform:`translate(${x} ${y}) scale(${s})`},g);return el('g',rise?{class:'rise'}:{},outer)};
+let seed=821;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function tree(g,x,y,s=1,type=0){let a=grp(g,x,y,s,false);ellipse(a,4,2,17,5,'#536345',.2);p(a,'M-2 0L-1-22 4-23 5 0Z','#806746');if(type){p(a,'M1-61Q-11-34-8-12Q1-6 10-12Q14-35 1-61Z','#215d38','#435d45');p(a,'M1-58L3-12Q13-19 8-42Z','#46924c')}else{ellipse(a,-8,-23,12,10,'#3d8e35');ellipse(a,8,-25,14,12,'#28713b');ellipse(a,0,-32,14,11,'#69a73b');ellipse(a,4,-21,12,9,'#39894a');p(a,'M1-5L-6-22M1-12L9-26','none','#806746',1.5)}}
+for(let i=0;i<95;i++){let x=20+rnd()*1060,y=225+rnd()*420;if(x>240&&x<860&&y>270&&y<570)continue;if((x<230||x>870)&&y>410)continue;tree($('natural'),x,y,.35+rnd()*.58,rnd()>.76?1:0)}
+function house(g,x,y,s=1,kind='house',color='#d4552d'){let a=grp(g,x,y,s);ellipse(a,11,4,34,9,'#536346',.22);p(a,'M-28-27L4-39 35-24 5-10V7L-28-7Z','#ffe1a1','#927f61',.85);p(a,'M5-10L35-24V-5L5 8Z','#d4aa68','#927f61',.85);p(a,'M-32-27L-14-43 21-51 40-25 5-11Z',color,'#82513e',1);p(a,'M-14-43L5-11 40-25 21-51Z','#a63e24','#82513e',.7);p(a,'M-26-30L-9-36M-23-25L-5-30M-15-22L-1-26M0-41L19-15M8-44L27-18M17-46L34-22','none','#e6a17b',.8);p(a,'M-16-18L-7-15V0L-16-4Z','#594938');p(a,'M18-12L25-15V-7L18-4Z','#5b5140');if(kind==='shop'){p(a,'M-29-17L3-4 9 5-25-8Z','#d9a453','#aa7842');p(a,'M-25-8V9M8 4V17','none','#745d42',1.6);for(let i=0;i<3;i++)jar(a,-18+i*9,7+i*2,.65)}return a}
+function jar(g,x,y,s=1){let a=grp(g,x,y,s,false);p(a,'M-3-12H3L2-9Q10-5 5 3Q0 7-5 3Q-10-5-2-9Z','#b87146','#824b34',.8);p(a,'M-3-9Q-10-10-7-3M3-9Q10-10 7-3','none','#824b34',1);p(a,'M-4-1H4','none','#5f4936',1.5)}
+function person(g,x,y,s=1,cloth='#c9482e',hoplite=false){let a=grp(g,x,y,s);ellipse(a,1,1,7,2.4,'#46563a',.24);p(a,'M-3-9L-4 0M3-9L4 0','none','#71553f',2);p(a,'M-4-22L4-22 7-9-6-9Z',cloth,'#655645',.7);ellipse(a,0,-26,3.5,4,'#d6a67a');p(a,'M-4-27Q-4-33 3-30L4-27Z',hoplite?'#b69a58':'#6d523c');p(a,'M-4-20L-8-12M4-20L8-14','none','#c39870',1.8);if(hoplite){ellipse(a,-5,-15,7,7.5,'#a58648');ellipse(a,-5,-15,5.5,6,'#c5a864');ellipse(a,-5,-15,2,2,'#896b38');p(a,'M8 1V-36L6-30 8-36 10-30','none','#665a43',1.3)}}
+function field(g,x,y,w,h,col){let a=grp(g,x,y,1);p(a,`M0 0L${w} -16 ${w+24} ${h-16} 22 ${h}Z`,col,'#81855b',1);for(let i=1;i<8;i++){let t=i/8;p(a,`M${w*t} ${-16*t}L${22+(w+2)*t} ${h-16*t}`,'none','#777747',1.6);for(let j=1;j<5;j++){let xx=w*t+22*j/5,yy=-16*t+h*j/5;p(a,`M${xx} ${yy}l-2 -5m2 5 2-6`,'none','#d9d19a',1)}}}
+function sheep(g,x,y,s=1){let a=grp(g,x,y,s);p(a,'M-5-5V1M5-5V1','none','#5b5143',1.3);ellipse(a,0,-6,8,5,'#e8dfc2');ellipse(a,8,-6,3,3.5,'#74634c')}
+
+function goat(g,x,y,s=1){let a=grp(g,x,y,s);ellipse(a,0,1,12,3,'#465b35',.22);p(a,'M-8-5L-9 3M-3-4L-2 3M6-5L5 3M10-6L11 3','none','#473e31',2);ellipse(a,0,-8,11,6,'#b77a45');p(a,'M7-10L12-17 16-12 11-6Z','#b77a45','#71492c',.8);ellipse(a,15,-15,4,4,'#a06b3d');p(a,'M12-18Q9-23 12-26M16-18Q16-23 19-25M17-12L16-8M-10-9L-15-15','none','#5c4433',1.5);}
+function pasture(g){let a=el('g',{},g);p(a,'M879 553L1037 541 1064 599 903 613Z','#82b74b','#597b38',1.4);for(let i=0;i<16;i++){let x=893+(i%8)*20+(i>=8?13:0),y=557+Math.floor(i/8)*37-(i%8)*1.3;p(a,`M${x} ${y}l-2 -4m2 4 3-5`,'none','#477b34',1.2)}
+// visibly larger flock, with sheep and goats and their keeper
+[[911,568],[943,563],[982,562],[1020,560],[932,590],[968,587],[1010,586]].forEach(([x,y])=>sheep(a,x,y,1.48));goat(a,1040,583,1.25);goat(a,997,605,1.24);person(a,887,586,1.4,'#256c88');p(a,'M898 587L901 548','none','#795337',2.4);
+// low wooden enclosure; open at the left for the shepherd
+for(let [[x,y],[xx,yy]] of [[[879,553],[1037,541]],[[1037,541],[1064,599]],[[1064,599],[903,613]],[[903,613],[891,588]]]){let n=Math.ceil(Math.hypot(xx-x,yy-y)/22);p(a,`M${x} ${y-6}L${xx} ${yy-6}M${x} ${y-13}L${xx} ${yy-13}`,'none','#946238',2.3);for(let i=0;i<=n;i++){let t=i/n,u=x+(xx-x)*t,v=y+(yy-y)*t;p(a,`M${u} ${v}v-18`,'none','#76502f',2.8)}}}
+
+// Rural life is present throughout; the countryside is highlighted at stage six.
+let f=$('farms');field(f,46,447,137,78,'#d4ad35');field(f,51,535,137,64,'#a4c54a');field(f,866,463,150,70,'#e0b547');pasture(f);house(f,138,421,.76,'house','#a77952');house(f,938,433,.76,'house','#ad7952');person(f,148,479,1,'#8d774f');person(f,955,515,1,'#8c5941');
+let v=$('villages');[[170,326],[870,311],[242,416],[840,412]].forEach(([x,y],i)=>{for(let j=0;j<5;j++)house(v,x+(j%3)*32-32,y+Math.floor(j/3)*22, .73+(j%2)*.12,'house',i%2?'#d17b32':'#bc582b');});
+let u=$('union');[[200,327,401,349],[860,317,688,346],[265,425,415,427],[818,425,693,428]].forEach(([x,y,xx,yy])=>{let a=p(u,`M${x} ${y}Q${(x+xx)/2} ${y-30} ${xx} ${yy}`,'none','#b43d26',4);a.setAttribute('marker-end','url(#arrow)');a.setAttribute('class','move-arrow')});
+function temple(g,x,y,s){let a=grp(g,x,y,s);ellipse(a,8,4,73,12,'#6b6e51',.25);p(a,'M-57-9L32-29 65-15-27 8Z','#c9b68f','#8d8268');p(a,'M-57-9L-27 8V15L-57-2Z','#9e8c6b');p(a,'M-27 8L65-15V-8L-27 15Z','#ad9d79');p(a,'M-51-15L30-34 57-20-24 0Z','#efdfb7');p(a,'M-39-42L28-57 48-46-20-29V-4L-39-15Z','#c5b58e','#877e66');for(let i=0;i<6;i++){let xx=-19+i*14,yy=-28-i*3.2;rect(a,xx-2,yy,5,25,'#f2e1b6','#ab9875',.7);rect(a,xx-3,yy-2,7,3,'#e0cda0');rect(a,xx-3,yy+23,7,3,'#dcc79d')}for(let i=0;i<3;i++){let xx=-48+i*10,yy=-40+i*6;rect(a,xx,yy,5,25,'#e8d6ab','#a49170',.7)}p(a,'M-56-42L26-62 57-44-25-24Z','#e6d3aa','#a08f6b');p(a,'M-59-43L-38-66 42-85 61-44-26-23Z','#df632e','#8a5239',1);p(a,'M-38-66L-26-23 61-44 42-85Z','#b64828','#87513a');p(a,'M-59-43L-38-66-26-23Z','#e9d6a8','#9e8d6d');p(a,'M-51-43L-38-57-32-30Z','#b99f76');for(let i=0;i<7;i++)p(a,`M${-31+i*11} ${-65-i*2.6}L${-20+i*11} ${-25-i*2.7}`,'none','#d49369',1)}
+let ac=$('acropolis');temple(ac,530,242,1.15);house(ac,615,243,.92,'house','#d06835');house(ac,455,244,.86,'house','#d06835');person(ac,575,264,.83,'#a25b42');person(ac,590,260,.8,'#65765a');
+let t=$('town');let coords=[[366,324,.75],[403,335,.88],[440,346,.86],[652,334,.88],[687,323,.8],[720,349,.84],[323,364,.85],[363,378,.98],[403,392,.98],[450,381,.85],[646,382,.9],[691,393,.93],[737,376,.93],[303,417,.87],[344,426,.98],[386,440,1],[430,429,1],[477,435,.92],[610,431,.96],[655,442,1],[701,430,1],[748,421,.97],[333,478,.95],[378,493,1],[424,478,1],[472,492,1.04],[605,491,1.04],[655,476,1],[702,492,1],[749,466,.92],[411,531,.95],[467,525,1],[615,525,1],[675,523,.96]];coords.forEach(([x,y,s],i)=>house([7,8,10,11,14,20].includes(i)?$('nucleus'):t,x,y,s,i>15&&i%4===0?'shop':'house',['#db582d','#c74a27','#dc782f','#d28b38'][i%4]));p(t,'M486 441L569 425 610 444 591 490 514 505 478 479Z','#f3d29a','#a99c76');for(let i=0;i<8;i++)person(t,500+(i%4)*24,456+Math.floor(i/4)*25,.72,['#bd3229','#246da1','#be8725'][i%3]);jar(t,446,442,.85);jar(t,455,444,.75);jar(t,461,448,.8);
+
+// Everyday occupations: drawn in the town and enlarged as selectable detail views.
+function worker(g,x,y,kind,s=1){
+ let a=grp(g,x,y,s,false);
+ if(kind==='potter'){
+  // stool, seated craftsperson and pottery wheel
+  rect(a,-36,1,21,6,'#9b622f','#6c482b');p(a,'M-32 7L-34 21M-19 7L-17 21','none','#6b452c',3);
+  p(a,'M-31-32Q-23-40-15-31L-7-7-29-3Z','#257d86','#294e53',1.6);ellipse(a,-24,-43,8,10,'#dca474');p(a,'M-32-45Q-33-57-19-53L-15-44Z','#563d2d');
+  p(a,'M-23-5L-7 3 1 19M-29-3L-15 7-10 21','none','#8a5c40',5);p(a,'M-18-30L-4-16 12-16M-12-28L1-11 12-10','none','#dda578',5);
+  ellipse(a,20,-4,25,7,'#ac7944');rect(a,17,0,6,17,'#805530');ellipse(a,20,19,25,5,'#82552e');
+  p(a,'M12-24L29-24 27-19Q38-12 28-5H13Q4-12 14-19Z','#c96a37','#7f3d26',1.6);ellipse(a,20,-24,8.5,2.5,'#773b27');p(a,'M10-12H31','none','#713e29',2);
+  jar(a,53,18,1.7);jar(a,65,17,1.35);
+ }else if(kind==='carpenter'){
+  // workbench, plank, saw and craftsperson
+  p(a,'M-30-4V22M38-4V22','none','#745034',5);rect(a,-39,-10,87,8,'#bb8447','#6e462c',1.5);rect(a,-29,-17,63,8,'#e0af66','#986432',1.2);
+  ellipse(a,-15,-53,8,10,'#dda578');p(a,'M-23-55Q-24-67-10-63L-7-54Z','#5b3c2a');p(a,'M-22-42Q-12-48-5-40L10-19-17-17Z','#b84c31','#793e2e',1.6);p(a,'M-15-18L-21 20M-5-18L1 20','none','#9e6a42',5);p(a,'M-8-39L10-28 25-29M-17-36L-4-25 15-24','none','#dda578',5);
+  p(a,'M22-36L39-31 24-11 17-16Z','#c5d3cc','#53615d',1.4);p(a,'M24-11l-2-4-3 1-2-4-3 1','none','#53615d',1.4);p(a,'M24-36L19-41 14-35 20-30Z','#75492e','#513522',1.5);p(a,'M-51 16L-33 11M-49 22L-31 20','none','#cf9a58',3);
+ }else{
+  // market stall: merchant and buyer exchanging goods
+  p(a,'M-52-58V22M53-58V22','none','#775134',4);p(a,'M-57-58H57L47-75H-47Z','#d56537','#784831',1.5);for(let i=-40;i<55;i+=24)p(a,`M${i} -58l-4 -17h10l4 17Z`,'#f3d189');
+  person(a,-26,10,1.65,'#ad4d2b');person(a,37,22,1.7,'#217a83');rect(a,-48,-9,65,12,'#b78343','#684629',1.4);p(a,'M-44 3V20M12 3V20','none','#684629',3);jar(a,-38,-9,1.25);jar(a,-20,-9,1.3);jar(a,-1,-9,1.1);p(a,'M25-14L10-10','none','#dca474',4);ellipse(a,11,-11,3,3,'#d6aa42');
+ }
+}
+worker(t,405,461,'potter',.55);worker(t,660,463,'carpenter',.55);worker(t,550,489,'merchant',.55);
+const jobs=[{kind:'potter',name:'Αγγειοπλάστης',sub:'Πλάθει πήλινα αγγεία',x:12,y:192,w:242,h:158,tx:405,ty:461},{kind:'carpenter',name:'Ξυλουργός',sub:'Δουλεύει το ξύλο',x:846,y:192,w:242,h:158,tx:660,ty:463},{kind:'merchant',name:'Έμπορος',sub:'Πουλά και ανταλλάσσει αγαθά',x:418,y:501,w:264,h:143,tx:550,ty:489}];
+let jobLayer=$('professions'),focusedJob=null;
+for(const j of jobs){
+ const xx=j.x+j.w/2, yy=j.y+j.h/2;
+ p(jobLayer,`M${xx} ${j.y<400?j.y+j.h:j.y} Q${xx} ${j.ty} ${j.tx} ${j.ty}`,'none','#fff5d4',3).setAttribute('class','job-link');ellipse(jobLayer,j.tx,j.ty,5,5,'#b43d26');
+ let a=el('g',{class:'job-card',tabindex:'0',role:'button','aria-label':j.name+' – Μεγέθυνση'},jobLayer);
+ el('rect',{x:j.x,y:j.y,width:j.w,height:j.h,rx:9,fill:'#fff4d7',stroke:'#254b43','stroke-width':2.5,class:'job-frame'},a);
+ el('rect',{x:j.x+2,y:j.y+2,width:j.w-4,height:30,rx:6,fill:'#254b43'},a);
+ let title=el('text',{x:xx,y:j.y+24,class:'job-title'},a);title.textContent=j.name;
+ ellipse(a,xx,j.y+j.h-31,85,8,'#e8d4a4');
+ worker(a,xx,j.y+j.h-52,j.kind,j.kind==='merchant'?.76:1.12);
+ let caption=el('text',{x:xx,y:j.y+j.h-9,class:'job-sub'},a);caption.textContent=j.sub;
+ a.addEventListener('click',()=>zoomJob(j));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoomJob(j)}});
+}
+function zoomJob(j){if(index!==6)return;stop();if(focusedJob)return;focusedJob=j;$('world').setAttribute('viewBox',`${j.x-4} ${j.y-4} ${j.w+8} ${j.h+8}`);document.querySelector('.scene').classList.add('job-zoom');$('jobBack').classList.remove('hidden');}
+function clearJob(){focusedJob=null;$('world').setAttribute('viewBox','0 0 1100 650');document.querySelector('.scene').classList.remove('job-zoom');$('jobBack').classList.add('hidden');}
+$('jobBack').onclick=clearJob;
+function wall(g,pts){let group=el('g',{},g);for(let i=0;i<pts.length-1;i++){let [x,y]=pts[i],[xx,yy]=pts[i+1];p(group,`M${x} ${y}L${xx} ${yy}V${yy-22}L${x} ${y-22}Z`,'#e5c78d','#887c61',1.2);p(group,`M${x} ${y}L${xx} ${yy}V${yy-22}L${x} ${y-22}Z`,'url(#brick)');let n=Math.floor(Math.hypot(xx-x,yy-y)/19);for(let j=0;j<n;j++){let q=j/n,r=(j+.52)/n;let a=x+(xx-x)*q,b=y+(yy-y)*q,c=x+(xx-x)*r,d=y+(yy-y)*r;p(group,`M${a} ${b-22}L${c} ${d-22}V${d-30}L${a} ${b-30}Z`,'#f3d6a0','#8d8064',.75)}}}
+function tower(g,x,y){let a=grp(g,x,y,1);p(a,'M-13-35L7-43 25-35 6-27V4L-13-4Z','#f0d1a0','#8a7e61');p(a,'M6-27L25-35V-4L6 4Z','#bf975b','#8a7e61');p(a,'M-13-35L7-43 25-35 6-27Z','#eee1b6','#8a7e61');p(a,'M-13-35L-6-32V-40L1-37V-29L8-26V-34L15-37V-29L25-35V-43','none','#9b896b',2);p(a,'M-5-23V-15M14-22V-14','none','#776a51',2)}
+let rw=$('rearwall'),fw=$('frontwall');wall(rw,[[273,381],[292,328],[350,288],[421,265]]);wall(rw,[[658,269],[735,291],[802,331],[826,390]]);tower(rw,292,328);tower(rw,802,331);wall(fw,[[273,381],[258,447],[299,514],[384,556],[480,576],[518,579]]);wall(fw,[[574,579],[650,574],[740,550],[804,510],[841,444],[826,390]]);[[273,381],[258,447],[299,514],[384,556],[518,579],[574,579],[740,550],[841,444],[826,390]].forEach(([x,y])=>tower(fw,x,y));p(fw,'M525 563L525 541Q546 524 566 541V563L559 563V544Q546 535 532 544V563Z','#c8b894','#8b7c61',1);p(fw,'M526 579L566 579','none','#e0cc9e',8);
+let c=$('citizens');for(let i=0;i<10;i++)person(c,505+(i%5)*17,455+Math.floor(i/5)*18,.78,['#c4482c','#257c92','#ca9226'][i%3]);
+
+
+// Dedicated close view of citizen hoplites, with the city still visible in the distance.
+const ph=$('phalanx');
+const fieldView=el('g',{},ph);
+p(fieldView,'M0 292Q225 256 435 305T800 299Q980 270 1100 290V650H0Z','#b7c66a');
+p(fieldView,'M0 340Q220 300 470 343T1100 322V650H0Z','#a8bd5e');
+p(fieldView,'M0 430Q250 385 490 424T1100 414V650H0Z','#99b253');
+rect(fieldView,0,330,1100,320,'url(#grain)');
+function hoplite(g,x,y,scale=1){
+ const a=grp(g,x,y,scale);
+ ellipse(a,0,0,39,9,'#40502d',.23);
+ p(a,'M-17-34L-19-5 -28 0 -10 0 -4-31M9-34L13-5 8 0 27 0 23-35','#ca9d72','#684e39',1.5);
+ p(a,'M-20-28L-21-8 -10-6 -6-30M8-30L12-8 23-8 22-32','#c4a461','#765b35',1.5);
+ p(a,'M-23-81Q0-91 24-81L25-40 11-33 -10-33 -25-40Z','#d0ac61','#6f5631',2);
+ p(a,'M-18-78L-15-49 14-49 18-78M-13-73Q0-65 13-73','none','#80613b',2);
+ p(a,'M-24-45L-27-34 -18-30 -14-43M-12-43L-14-29 -4-28 -1-43M2-43L4-28 14-29 14-43M16-43L19-30 28-34 24-45','#a6412a','#784329',1);
+ p(a,'M20-78L35-57 40-66','none','#ca9d72',8);
+ p(a,'M42 4V-123','none','#735735',3.5);p(a,'M42-140L36-123 42-126 48-123Z','#d8d9cf','#5e695f',1.2);
+ ellipse(a,0,-99,14,17,'#d9ad7b');
+ p(a,'M-16-98Q-19-120 0-122Q18-121 18-99L10-84 7-95 0-91 -5-97 -10-86Z','#bd984e','#664e2d',1.8);
+ p(a,'M-11-101H-3M3-101H11','none','#594831',2.4);
+ p(a,'M-4-122Q-12-139 3-141Q17-139 23-122Q12-129 5-126Z','#a1342a','#74291f',1.2);
+ ellipse(a,-19,-61,33,34,'#795d36');ellipse(a,-19,-61,30,31,'#c8a45b');ellipse(a,-19,-61,25,26,'#e5c67f');
+ p(a,'M-19-78L-5-49H-33Z','none','#9d5034',4);
+ ellipse(a,-19,-61,4,4,'#886936');
+}
+for(let row=0;row<3;row++){
+ const scale=.88+row*.15;
+ for(let col=0;col<7;col++)hoplite(ph,275+col*90+row*10,415+row*83,scale);
+}
+
+// Earlier periods: different buildings and activities, not a continuous settlement.
+function hut(g,x,y,s=1){let a=grp(g,x,y,s);ellipse(a,0,4,39,10,'#526333',.22);p(a,'M-30-29L-30 0 5 11 34-4 34-31 0-45Z','#efcc84','#88632d',1.3);p(a,'M5-16L5 11 34-4 34-31Z','#c6a05c','#88632d');p(a,'M-39-25L-8-55 14-57 42-29 5-12Z','#dba947','#8c6029',1.5);p(a,'M-8-55L5-12 42-29 14-57Z','#b37b2e','#8c6029');for(let i=0;i<6;i++)p(a,`M${-7+i*4} ${-53+i*.1}l${12+i*2} 33`,'none','#f3d17b',1.1);p(a,'M-17-17L-6-13V4L-17 1Z','#674425');return a}
+function fire(g,x,y){let a=grp(g,x,y,1);ellipse(a,0,0,17,6,'#60462a');p(a,'M-14-1L12-5M-12-7L14 0','none','#8f4b22',4);p(a,'M0-33Q12-18 6-12Q17-22 13-7Q7 4-5-2Q-18-8-9-24Q-6-11 0-33Z','#ef5d1a','#b64416',1);p(a,'M0-17Q9-8 2-2Q-7 0-4-10Z','#ffe044');}
+function deer(g,x,y){let a=grp(g,x,y,1.2);ellipse(a,0,-14,21,9,'#ad6d38');p(a,'M-14-9L-18 8M-6-8L-3 8M12-10L10 8M17-11L22 7M15-17L24-29','none','#80502c',3);ellipse(a,27,-30,9,5,'#ad6d38');p(a,'M25-33L22-44 17-48M22-44L25-51M30-34L34-45 39-47M34-45L32-51','none','#70482d',1.8);}
+let pa=$('paleo');let cave=grp(pa,423,339,1.25);p(cave,'M-68 0L-50-42-24-68 17-65 52-43 66 0Z','#b78f57','#765b3c',2);p(cave,'M-30 0V-15Q-22-55 6-49Q31-43 35 0Z','#45362c');p(cave,'M-42-12L-31-40M17-56L45-35','none','#e0b77b',4);fire(pa,449,397);for(let i=0;i<6;i++)person(pa,385+(i%3)*35,403+Math.floor(i/3)*34,1.45,['#b67839','#9c5735','#d6a154'][i%3]);for(let i=0;i<3;i++)person(pa,691+i*36,423+i*8,1.35,'#9d633b');deer(pa,810,352);deer(pa,868,363);for(let i=0;i<4;i++){let x=195+i*25;person(pa,x,508+i*7,1.4,'#bd8144');ellipse(pa,x+12,505+i*7,8,4,'#e8bc61');}p(pa,'M290 553Q392 548 456 518T660 465','none','#a14b35',3).setAttribute('stroke-dasharray','5 9');
+let ne=$('neo');[[370,375],[440,385],[505,405],[371,440],[446,454],[510,478],[590,435],[640,464]].forEach(([x,y])=>hut(ne,x,y,1.04));field(ne,96,432,148,85,'#d4ad35');field(ne,775,459,166,95,'#a4c54a');for(let i=0;i<7;i++)sheep(ne,766+i*19,566+(i%2)*17,1.15);for(let i=0;i<4;i++)person(ne,275+i*20,471+i*7,1.1,'#ca803a');for(let i=0;i<4;i++)jar(ne,552+i*14,492+i%2*7,1.25);person(ne,533,489,1.2,'#277c97');
+let br=$('bronze');let pal=grp(br,538,250,1.45);p(pal,'M-66-38L-66 10 12 31 78 10 78-38 0-65Z','#e4b56d','#8d5f35',1.4);p(pal,'M12-16L12 31 78 10 78-38Z','#b9864d','#825631');p(pal,'M-66-38L0-65 78-38 12-16Z','#df7f43','#914c29',1.2);p(pal,'M-42-23L-42 5-20 12-20-16Z','#5d4330');for(let i=0;i<4;i++)rect(pal,-40+i*16,-45-i*4,10,4,'#f4d391');p(pal,'M-77 18L12 44 90 16','none','#ae8a57',13);wall(br,[[397,262],[410,225],[452,198],[501,181]]);wall(br,[[588,182],[649,205],[674,252],[642,294]]);wall(br,[[397,262],[453,307],[520,317]]);wall(br,[[565,317],[642,294]]);for(let i=0;i<6;i++)house(br,380+(i%3)*63,388+Math.floor(i/3)*63,.95,'house','#bd7138');for(let i=0;i<4;i++)house(br,641+(i%2)*60,391+Math.floor(i/2)*60,.95,'house','#bd7138');for(let i=0;i<4;i++)jar(br,515+i*15,431,1.4);person(br,572,430,1.4,'#246da1');
+let tr=$('tribe');let links=el('g',{},tr);for(let [x,y] of [[175,337],[860,322],[240,429],[837,428]]){let line=p(links,`M${x} ${y}Q${(x+550)/2} ${y+55} 550 415`,'none','#166c80',3.5);line.setAttribute('stroke-dasharray','8 7');}ellipse(tr,550,429,68,28,'#e6cc7a',.95);for(let i=0;i<7;i++){let angle=(i/7)*Math.PI*2;person(tr,550+49*Math.cos(angle),427+17*Math.sin(angle),1.25,'#247b89');}person(tr,550,424,1.65,'#b43d26');
+
+const stages=[
+ {
+  "short": "Παλαιολιθική",
+  "title": "Μικρές ομάδες ανθρώπων",
+  "era": "Παλαιολιθική και Μεσολιθική εποχή",
+  "desc": "Οι άνθρωποι ζούσαν σε <strong>μικρές ομάδες</strong>. <strong>Κυνηγούσαν ζώα</strong> και <strong>μάζευαν καρπούς</strong>. <strong>Μετακινούνταν συχνά</strong> για να βρουν τροφή και ασφαλές καταφύγιο. <strong>Συνεργάζονταν</strong> για να επιβιώσουν. Δεν υπήρχαν ακόμη πόλεις ή κράτη.",
+  "q": "Πώς ζούσαν οι άνθρωποι πριν δημιουργηθούν οι πρώτοι μόνιμοι οικισμοί;",
+  "layers": [
+   "paleo"
+  ],
+  "labels": [
+   [
+    411,
+    251,
+    "Σπήλαιο",
+    420,
+    319
+   ],
+   [
+    446,
+    453,
+    "Ομάδα ανθρώπων"
+   ],
+   [
+    202,
+    478,
+    "Συλλογή καρπών"
+   ],
+   [
+    817,
+    310,
+    "Κυνήγι"
+   ]
+  ]
+ },
+ {
+  "short": "Νεολιθική",
+  "title": "Τα πρώτα μόνιμα χωριά",
+  "era": "Νεολιθική εποχή · από περίπου το 6500 π.Χ.",
+  "desc": "Οι άνθρωποι άρχισαν να <strong>καλλιεργούν τη γη</strong> και να <strong>εκτρέφουν ζώα</strong>. Έτσι <strong>παρήγαν την τροφή τους</strong> και μπορούσαν να μείνουν <strong>μόνιμα</strong> στο ίδιο μέρος. Έχτισαν σπίτια, δημιούργησαν <strong>χωριά</strong> και κατασκεύαζαν <strong>πήλινα αγγεία</strong>.",
+  "q": "Πώς άλλαξε η ζωή των ανθρώπων στη Νεολιθική εποχή;",
+  "layers": [
+   "neo"
+  ],
+  "labels": [
+   [
+    454,
+    329,
+    "Μόνιμος οικισμός"
+   ],
+   [
+    172,
+    414,
+    "Γεωργία"
+   ],
+   [
+    852,
+    608,
+    "Κτηνοτροφία"
+   ],
+   [
+    573,
+    521,
+    "Πήλινα αγγεία"
+   ]
+  ]
+ },
+ {
+  "short": "Εποχή Χαλκού",
+  "title": "Από τα χωριά στα ανάκτορα",
+  "era": "Εποχή του Χαλκού · Μυκηναϊκή εποχή",
+  "desc": "Στην <strong>Εποχή του Χαλκού</strong> αναπτύχθηκαν οι <strong>τέχνες</strong>, το <strong>εμπόριο</strong> και <strong>μεγαλύτεροι οικισμοί</strong>. Στον μυκηναϊκό κόσμο το <strong>ανάκτορο</strong> ήταν το <strong>κέντρο της εξουσίας</strong>. Ο <strong>άναξ</strong>, δηλαδή ο βασιλιάς, κυβερνούσε την περιοχή του.",
+  "q": "Πώς οργανώθηκαν οι κοινωνίες στην Εποχή του Χαλκού και ποιος κυβερνούσε στον μυκηναϊκό κόσμο;",
+  "layers": [
+   "farms",
+   "bronze"
+  ],
+  "labels": [
+   [
+    541,
+    139,
+    "Ανάκτορο του άνακτα",
+    541,
+    218
+   ],
+   [
+    321,
+    282,
+    "Ισχυρά τείχη",
+    409,
+    260
+   ],
+   [
+    544,
+    471,
+    "Εργαστήρια και σπίτια"
+   ]
+  ]
+ },
+ {
+  "short": "Φυλετικό κράτος",
+  "title": "Το φυλετικό κράτος",
+  "era": "1100–800 π.Χ. · Ελληνικός κόσμος",
+  "desc": "Μετά την <strong>παρακμή του μυκηναϊκού πολιτισμού</strong>, οι άνθρωποι οργανώθηκαν σε κοινότητες. Στο <strong>φυλετικό κράτος</strong> τους ένωνε η <strong>κοινή καταγωγή</strong>, οι <strong>συγγενικοί δεσμοί</strong> και η <strong>κοινή εξουσία</strong>, συνήθως ενός <strong>βασιλιά</strong>. Μπορούσαν να ζουν σε <strong>διαφορετικούς οικισμούς</strong>.",
+  "q": "Τι ήταν το φυλετικό κράτος και τι ένωνε τους ανθρώπους του;",
+  "layers": [
+   "farms",
+   "villages",
+   "tribe"
+  ],
+  "labels": [
+   [
+    170,
+    271,
+    "Οικισμός"
+   ],
+   [
+    870,
+    265,
+    "Οικισμός"
+   ],
+   [
+    550,
+    374,
+    "Κοινή εξουσία"
+   ],
+   [
+    550,
+    472,
+    "Βασιλιάς και αρχηγοί γενών"
+   ]
+  ]
+ },
+ {
+  "short": "Συνοικισμός",
+  "title": "Οι οικισμοί ενώνονται",
+  "era": "8ος αιώνας π.Χ. · Αρχαϊκή εποχή",
+  "desc": "Τον <strong>8ο αιώνα π.Χ.</strong> το παλιό <strong>φυλετικό κράτος διασπάστηκε</strong>. <strong>Μικρότεροι οικισμοί ενώθηκαν</strong> γύρω από μια <strong>ισχυρή θέση</strong> και σχημάτισαν μια πόλη. Η ένωση αυτή ονομάζεται <strong>συνοικισμός</strong> και αποτέλεσε τη βάση της <strong>πόλης-κράτους</strong>.",
+  "q": "Πώς δημιουργήθηκε η πόλη-κράτος και τι σημαίνει συνοικισμός;",
+  "layers": [
+   "farms",
+   "villages",
+   "union",
+   "nucleus"
+  ],
+  "labels": [
+   [
+    546,
+    172,
+    "Ισχυρή φυσική θέση"
+   ],
+   [
+    546,
+    435,
+    "Ένωση οικισμών"
+   ]
+  ]
+ },
+ {
+  "short": "Ακρόπολη",
+  "title": "Χτίζεται η ακρόπολη",
+  "desc": "Η <strong>ακρόπολη</strong> ήταν η <strong>ισχυρή, ψηλή θέση</strong> γύρω από την οποία αναπτύχθηκε η πόλη. Το ύψος βοηθούσε στην <strong>προστασία</strong> της. Πάνω στην <strong>ακρόπολη</strong> χτίζονταν <strong>ναοί</strong> και <strong>δημόσια κτίρια</strong>, δηλαδή κτίρια που εξυπηρετούσαν την κοινότητα.",
+  "q": "Τι ήταν η ακρόπολη, γιατί βρισκόταν ψηλά και τι χτιζόταν εκεί;",
+  "layers": [
+   "farms",
+   "nucleus",
+   "acropolis"
+  ],
+  "labels": [
+   [
+    530,
+    137,
+    "Ακρόπολη",
+    530,
+    190
+   ],
+   [
+    723,
+    235,
+    "Δημόσια κτίρια",
+    620,
+    220
+   ]
+  ],
+  "era": "Αρχαϊκή εποχή · από τον 8ο αιώνα π.Χ."
+ },
+ {
+  "short": "Άστυ",
+  "title": "Μεγαλώνει το άστυ",
+  "desc": "Το <strong>άστυ</strong> ήταν η πόλη που αναπτύχθηκε κάτω και γύρω από την <strong>ακρόπολη</strong>. Εκεί υπήρχαν <strong>κατοικίες, εργαστήρια και καταστήματα</strong>. <strong>Αγγειοπλάστες, ξυλουργοί και έμποροι</strong> εργάζονταν για να καλύπτουν τις ανάγκες των κατοίκων.",
+  "q": "Τι ήταν το άστυ και με τι ασχολούνταν οι κάτοικοί του;",
+  "layers": [
+   "farms",
+   "nucleus",
+   "acropolis",
+   "town"
+  ],
+  "labels": [
+   [
+    530,
+    137,
+    "Ακρόπολη",
+    530,
+    190
+   ],
+   [
+    291,
+    400,
+    "Κατοικίες",
+    346,
+    412
+   ],
+   [
+    825,
+    457,
+    "Καταστήματα",
+    736,
+    457
+   ],
+   [
+    545,
+    409,
+    "Άστυ"
+   ]
+  ],
+  "era": "Αρχαϊκή εποχή · από τον 8ο αιώνα π.Χ."
+ },
+ {
+  "short": "Τείχη",
+  "title": "Η πόλη αποκτά τείχη",
+  "desc": "Σταδιακά η πόλη περιβαλλόταν από <strong>τείχη</strong>. Τα <strong>τείχη</strong> και οι <strong>πύλες</strong> βοηθούσαν στην <strong>προστασία των κατοίκων</strong> από επιθέσεις.",
+  "q": "Γιατί έχτιζαν τείχη γύρω από την πόλη;",
+  "layers": [
+   "farms",
+   "nucleus",
+   "acropolis",
+   "town",
+   "rearwall",
+   "frontwall"
+  ],
+  "labels": [
+   [
+    530,
+    137,
+    "Ακρόπολη",
+    530,
+    190
+   ],
+   [
+    547,
+    509,
+    "Άστυ"
+   ],
+   [
+    215,
+    475,
+    "Τείχη",
+    269,
+    455
+   ],
+   [
+    548,
+    595,
+    "Πύλη"
+   ]
+  ],
+  "era": "Αρχαϊκή εποχή · από τον 8ο αιώνα π.Χ."
+ },
+ {
+  "short": "Ύπαιθρος",
+  "title": "Η ζωή έξω από τα τείχη",
+  "desc": "Ένα μέρος του πληθυσμού ζούσε στην <strong>ύπαιθρο</strong>, <strong>έξω από τα τείχη</strong>. Οι κάτοικοι ασχολούνταν με τη <strong>γεωργία</strong> (<strong>καλλιέργεια της γης</strong>) και την <strong>κτηνοτροφία</strong> (<strong>εκτροφή ζώων</strong>), <strong>παράγοντας τροφή</strong>. Η <strong>ύπαιθρος</strong> αποτελούσε <strong>μέρος της πόλης-κράτους</strong>.",
+  "q": "Πώς ζούσαν οι κάτοικοι της υπαίθρου και γιατί ήταν σημαντική για την πόλη-κράτος;",
+  "layers": [
+   "farms",
+   "nucleus",
+   "acropolis",
+   "town",
+   "rearwall",
+   "frontwall"
+  ],
+  "labels": [
+   [
+    530,
+    137,
+    "Ακρόπολη",
+    530,
+    190
+   ],
+   [
+    547,
+    509,
+    "Άστυ"
+   ],
+   [
+    126,
+    432,
+    "Γεωργία",
+    130,
+    477
+   ],
+   [
+    948,
+    452,
+    "Ύπαιθρος"
+   ],
+   [
+    974,
+    536,
+    "Κτηνοτροφία",
+    974,
+    563
+   ]
+  ],
+  "era": "Αρχαϊκή εποχή · από τον 8ο αιώνα π.Χ."
+ },
+ {
+  "short": "Πόλη-κράτος",
+  "title": "Μια κοινότητα πολιτών",
+  "desc": "Η <strong>πόλη-κράτος</strong> ήταν μια <strong>ανεξάρτητη κοινότητα</strong> με <strong>δική της διακυβέρνηση</strong>, <strong>άστυ και ύπαιθρο</strong>. Οι <strong>πολίτες</strong> ένιωθαν ασφαλείς και ελεύθεροι, συμμετείχαν στη διακυβέρνηση ανάλογα με το <strong>πολίτευμα</strong> και αναλάμβαναν την ευθύνη της <strong>προστασίας της πόλης</strong>.",
+  "q": "Τι ήταν η πόλη-κράτος και ποιος ήταν ο ρόλος των πολιτών της;",
+  "layers": [
+   "farms",
+   "nucleus",
+   "acropolis",
+   "town",
+   "rearwall",
+   "frontwall",
+   "citizens"
+  ],
+  "labels": [
+   [
+    530,
+    137,
+    "Ακρόπολη",
+    530,
+    190
+   ],
+   [
+    545,
+    420,
+    "Κοινότητα πολιτών",
+    545,
+    460
+   ],
+   [
+    120,
+    432,
+    "Ύπαιθρος",
+    130,
+    477
+   ],
+   [
+    974,
+    536,
+    "Κτηνοτροφία",
+    974,
+    563
+   ]
+  ],
+  "era": "Αρχαϊκή εποχή · από τον 8ο αιώνα π.Χ."
+ },
+ {
+  "short": "Οπλιτική φάλαγγα",
+  "title": "Η οπλιτική φάλαγγα",
+  "era": "Αρχαϊκή εποχή",
+  "desc": "Οι πολίτες που μπορούσαν να αγοράσουν με δικά τους χρήματα την απαραίτητη <strong>πανοπλία</strong> συγκροτούσαν την <strong>οπλιτική φάλαγγα</strong>. Πολεμούσαν οργανωμένοι σε πυκνές σειρές και <strong>υπερασπίζονταν όλοι μαζί την πόλη τους</strong>. Η ευρύτερη συμμετοχή στην άμυνα της πόλης συνέβαλε στον <strong>περιορισμό των κοινωνικών διαφορών</strong>.",
+  "q": "Τι ήταν η οπλιτική φάλαγγα και πώς επηρέασε την κοινωνία της πόλης-κράτους;",
+  "layers": [
+   "farms",
+   "nucleus",
+   "acropolis",
+   "town",
+   "rearwall",
+   "frontwall",
+   "phalanx"
+  ],
+  "labels": [
+   [
+    530,
+    137,
+    "Ακρόπολη",
+    530,
+    190
+   ],
+   [
+    550,
+    268,
+    "Πολίτες – οπλίτες"
+   ],
+   [
+    125,
+    395,
+    "Ασπίδα",
+    254,
+    359
+   ],
+   [
+    960,
+    389,
+    "Δόρυ",
+    857,
+    306
+   ],
+   [
+    550,
+    626,
+    "Συλλογική άμυνα της πόλης"
+   ]
+  ]
+ }
+];
+let index=0,timer=null;const all=['paleo','neo','bronze','tribe','farms','villages','union','rearwall','acropolis','nucleus','town','frontwall','citizens','phalanx'];
+for(let [i,s] of stages.entries()){let b=document.createElement('button');b.className='step';b.innerHTML=`<span>${i+1}</span>${s.short}`;b.addEventListener('click',()=>{stop();show(i)});$('timeline').append(b);let opt=document.createElement('option');opt.value=i;opt.textContent=`${i+1}. ${s.short}`;$('stageSelect').append(opt)}
+function label(x,y,txt,tx,ty){let g=$('annotations');if(tx!==undefined){let d=p(g,`M${x} ${y+6}L${tx} ${ty}`,'none','#405c4c',1.6);d.setAttribute('class','leader');ellipse(g,tx,ty,3.5,3.5,'#b43d26')}let text=el('text',{x,y,'text-anchor':'middle',class:'label'},g);text.textContent=txt}
+function show(n){clearJob();index=Math.max(0,Math.min(stages.length-1,n));let s=stages[index];all.forEach(id=>$(id).classList.toggle('visible',s.layers.includes(id)));$('era').textContent=s.era;$('roads').style.opacity=index<2?'0':'.52';$('farms').style.opacity='1';$('villages').style.opacity=index===4?'.68':'1';$('annotations').replaceChildren();s.labels.forEach(a=>label(...a));$('professions').classList.toggle('visible',index===6);$('jobHint').classList.toggle('hidden',index!==6);$('professions').setAttribute('aria-hidden',String(index!==6));$('professions').querySelectorAll('.job-card').forEach(e=>e.setAttribute('tabindex',index===6?'0':'-1'));$('stageNo').textContent=`Στάδιο ${index+1} από ${stages.length}`;$('stageTitle').textContent=s.title;$('svgtitle').textContent=s.title;$('desc').innerHTML=s.desc;$('question').textContent=s.q;setAnswer(false,false);$('counter').textContent=`${index+1} / ${stages.length}`;$('bar').style.width=`${(index+1)/stages.length*100}%`;$('prev').disabled=index===0;$('next').disabled=index===stages.length-1;[...$('timeline').children].forEach((b,i)=>{b.classList.toggle('done',i<index);if(i===index)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});const nav=$('timeline'),active=nav.children[index];if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=Math.max(0,active.offsetLeft-nav.offsetLeft-(nav.clientWidth-active.clientWidth)/2);$('stageSelect').value=String(index);fit()}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}$('play').textContent='▶ Αυτόματα';$('play').setAttribute('aria-pressed','false')}
+function play(){if(timer!==null){stop();return}if(index===stages.length-1&&!$('answer').classList.contains('hidden'))show(0);$('play').textContent='Ⅱ Παύση';$('play').setAttribute('aria-pressed','true');timer=setInterval(()=>{if($('answer').classList.contains('hidden'))setAnswer(true);else if(index===stages.length-1)stop();else show(index+1)},8000)}
+$('play').onclick=play;$('prev').onclick=()=>{stop();show(index-1)};$('next').onclick=()=>{stop();show(index+1)};$('reset').onclick=()=>{stop();show(0)};$('reveal').onclick=()=>{stop();setAnswer($('answer').classList.contains('hidden'))};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('full').textContent='Μη διαθέσιμη πλήρης οθόνη'}};document.addEventListener('fullscreenchange',()=>$('full').textContent=document.fullscreenElement?'⛶ Έξοδος':'⛶ Πλήρης οθόνη');document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','BUTTON'].includes(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();stop();show(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();stop();show(index-1)}});
+const panel=document.querySelector('.panel'),content=document.querySelector('.content'),scene=document.querySelector('.scene');
+function setAnswer(open,resize=true){$('answer').classList.toggle('hidden',!open);$('revealHint').textContent=open?'Απόκρυψη απάντησης ▴':'Εμφάνιση απάντησης ▾';$('reveal').setAttribute('aria-expanded',String(open));if(resize)fit()}
+$('stageSelect').onchange=()=>{stop();show(Number($('stageSelect').value))};
+function fit(){
+  const portrait=matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+  // Fit the original 1100:650 image, without stretching or cropping.
+  const w=content.clientWidth,h=content.clientHeight,gap=parseFloat(getComputedStyle(content).gap)||0;
+  if(!portrait&&w&&h){const minPanel=w<1000?Math.min(235,w*.43):Math.max(255,w*.22);const iw=Math.min(w-gap-minPanel,h*1100/650,w*.77);content.style.gridTemplateColumns=`${Math.max(1,iw)}px minmax(0,1fr)`;scene.style.height=`${Math.max(1,iw*650/1100)}px`;scene.style.alignSelf='center';}
+  else{content.style.gridTemplateColumns='';scene.style.height='';scene.style.alignSelf='';}
+  scene.style.maxHeight='';if(portrait&&innerHeight<=650&&!$('answer').classList.contains('hidden'))scene.style.maxHeight=innerWidth<=350?'20dvh':'23dvh';
+  // Keep the question and the revealed explanation on the same screen whenever possible.
+  panel.style.overflow='hidden';panel.style.justifyContent='start';
+  const elems=[$('desc'),$('reveal'),$('stageTitle')];elems.forEach(e=>e.style.removeProperty('font-size'));
+  const initial=elems.map(e=>parseFloat(getComputedStyle(e).fontSize));
+  for(let scale=0.97;scale>=0.82&&panel.scrollHeight>panel.clientHeight+1;scale-=0.03){elems.forEach((e,i)=>e.style.fontSize=Math.max(i===2?17:13,initial[i]*scale)+'px')}
+  if(panel.scrollHeight>panel.clientHeight+1)panel.style.overflowY='auto';
+  else if(!portrait&&innerHeight>=510)panel.style.justifyContent='center';
+}
+window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);show(0);fit();
+
+</script></body></html>
